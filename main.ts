@@ -1,6 +1,5 @@
-// Sharpest Tail — entrypoint.
-// The grader runs `node main.ts`; the strategy answers one order list
-// per replay batch through the vendored protocol shim.
+// Sharpest Tail boots here: hand the strategy to the replay shim and
+// let it answer batch by batch until the harness says done.
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy } from './strategy.ts';
 
