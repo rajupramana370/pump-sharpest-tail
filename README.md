@@ -8,9 +8,9 @@ A paper-trading bot for the [Pump.fun 6h Paper Sprint: Sharpest Trading Bot Wins
 
 ## Strategy
 
-Chasing rises, buying dips, and spraying small slices at every launch all bleed fees on these curves. The least-bad entry is a selective fresh launch: this bot only buys a coin in its first three slots, and only when the launch still looks honest — the creator bought at most 1 SOL, at most one other wallet bought in first, the creator has not sold, buys outweigh sells so far, at least 2.5 SOL of real reserve is in the curve (so the 1% order cap allows a meaningful buy), and the price is still within 0.7×–1.5× of the create price.
+Chasing rises, buying dips, and spraying small slices at every launch all bleed fees on these curves. The least-bad entry is a selective fresh launch: this bot only buys a coin in its first three slots, and only when the launch still looks honest — the creator bought at most 1 SOL, at most one other wallet bought in first, the creator has not sold, buys outweigh sells so far, at least 4 SOL of real reserve is in the curve (so the 1% order cap allows a buy worth the fees), and the price is still within 0.7×–1.5× of the create price.
 
-Exits are fast and asymmetric: bank +5.5%, cut at −3%, a trailing stop that arms at +3% and gives back 2% from the peak, a hard ten-slot maximum hold so capital keeps rotating, and an immediate exit the moment the creator sells. One entry per mint, at most two new entries per batch, at most five open positions — enough distinct coins to clear the 20-coin round-trip guardrail with room to spare, few enough that fees do not eat the tail.
+Exits are fast and asymmetric: bank +6%, cut at −3%, a trailing stop that arms at +3% and gives back 2% from the peak, a hard ten-slot maximum hold so capital keeps rotating, and an immediate exit the moment the creator sells. One entry per mint, at most two new entries per batch, at most five open positions — enough distinct coins to clear the 20-coin round-trip guardrail with room to spare, few enough that fees do not eat the tail.
 
 Fully deterministic: no clock, no randomness, no network, no files outside the repo. Two runs on the same data produce byte-identical action logs.
 

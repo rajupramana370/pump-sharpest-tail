@@ -11,11 +11,12 @@
 //   Entry — only in a coin's first few slots, only while the launch
 //   still looks honest: the creator's own first buy is at most 1 SOL,
 //   at most one other wallet is in ahead of us, the creator has not
-//   sold, buys so far outweigh sells, at least 2.5 SOL of real reserve
-//   sits in the curve (so the 1% cap permits a buy worth the fees),
-//   and the price is still within 0.7x–1.5x of the create price.
+//   sold, buys so far outweigh sells, at least 4 SOL of real reserve
+//   sits in the curve (so the 1% cap permits a buy worth the fees —
+//   the dev window showed smaller trades drowning in tx fees), and
+//   the price is still within 0.7x–1.5x of the create price.
 //
-//   Exit — bank +5.5%, cut at -3%, trail from a +3% peak giving back
+//   Exit — bank +6%, cut at -3%, trail from a +3% peak giving back
 //   2%, leave immediately if the creator sells, and never hold past
 //   ten slots, so capital keeps rotating into fresh launches and the
 //   20-coin round-trip guardrail is cleared many times over.
@@ -35,10 +36,10 @@ import {
 const STAKE = 600_000_000n; // 0.6 SOL target stake, capped by the 1% rule
 const MIN_BUY = 10_000_000n; // 0.01 SOL, the guardrail's round-trip floor
 const MAX_AGE_SLOTS = 3;
-const MIN_REAL_RESERVE = 2_500_000_000n;
+const MIN_REAL_RESERVE = 4_000_000_000n;
 const MAX_DEV_BUY = 1_000_000_000n;
 const MAX_EARLY_BUYERS = 1;
-const TAKE_PROFIT_BPS = 550;
+const TAKE_PROFIT_BPS = 600;
 const STOP_LOSS_BPS = 300;
 const TRAIL_ARM_BPS = 300;
 const TRAIL_GIVEBACK_BPS = 200;
